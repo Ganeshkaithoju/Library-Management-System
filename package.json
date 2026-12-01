@@ -1,0 +1,24 @@
+{
+  "name": "library-management-system",
+  "version": "1.0.0",
+  "description": "Library management system is built using express and helpful in maintaining the library.",
+  "homepage": "https://github.com/Ganeshkaithoju/Library-Management-System#readme",
+  "bugs": {
+    "url": "https://github.com/Ganeshkaithoju/Library-Management-System/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ganeshkaithoju/Library-Management-System.git"
+  },
+  "license": "ISC",
+  "author": "Kaithoju Ganesh",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  }
+}
