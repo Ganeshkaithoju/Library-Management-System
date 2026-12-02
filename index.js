@@ -1,9 +1,17 @@
 const express = require('express');
 const {users} = require("./data/users")
+const dotenv = require("dotenv")
+
 
 // importing the routes from the routes folder
 const usersRouter = require("./routes/users")
 const booksRouter = require("./routes/books")
+
+// configuring the dotenv
+dotenv.config()
+
+// import database connection file
+const { connectToMongoDB } = require("./dbConfig")
 
 // configuring the express app
 const app = express();
@@ -26,14 +34,14 @@ app.use("/books",booksRouter)
 
 
 
+async function startServer() {
+    await connectToMongoDB();
+    app.listen(PORT,()=>{
+        console.log(`The server is running on the port ${PORT} link http://localhost:${PORT}`);
+    })
+}
 
-// app.all('/*',(req,res)=>{
-//     res.status(404).json({
-//         message:"The page you are looking for is not found"
-//     })
-// }) 
-
-// Creating the lister
-app.listen(PORT,()=>{
-    console.log(`The server is running on the port ${PORT} link http://localhost:${PORT}`);
-})
+startServer().catch((error) => {
+    console.error('Failed to start server:', error);
+    process.exitCode = 1;
+});
