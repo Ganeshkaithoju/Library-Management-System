@@ -1,93 +1,71 @@
-# Library Management System API
+# Library Management System API — v1
 
-A Node.js and Express backend project for managing library users, books, book
-loans, subscriptions, and fines.
+A REST API built with Node.js and Express for managing books and library users. This version uses local JSON files and does **not** require MongoDB.
 
-> **Project status:** The API is a work in progress. At present, only the health
-> check route (`GET /`) is implemented. The user, book, loan, and subscription
-> routes below describe planned functionality and are not available yet.
+## Features
 
-## Requirements
-
-- Node.js and npm
+- List, create, retrieve, update, and delete books and users
+- View issued-book reports
+- Check a user's subscription and overdue status
+- Use sample data from `data/books.json` and `data/users.json`
 
 ## Getting started
 
-From the project directory, install dependencies:
+**Requirements:** Node.js and npm.
 
 ```bash
 npm install
-```
-
-Start the server with automatic restarts during development:
-
-```bash
 npm run dev
 ```
 
-Or start it normally:
+The server runs at `http://localhost:8081`. To start it without Nodemon, run:
 
 ```bash
 npm start
 ```
 
-The server listens on **port 8081**.
+## API endpoints
 
-## Implemented endpoint
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/` | Welcome message |
+| `GET` | `/books` | List books |
+| `GET` | `/books/:id` | Get a book by ID |
+| `POST` | `/books` | Add a book |
+| `PUT` | `/books/:id` | Update a book |
+| `DELETE` | `/books/:id` | Delete a book |
+| `GET` | `/books/issued/report` | View issued books and borrowers |
+| `GET` | `/users` | List users |
+| `GET` | `/users/:id` | Get a user by ID |
+| `POST` | `/users` | Register a user |
+| `PUT` | `/users/:id` | Update a user |
+| `DELETE` | `/users/:id` | Delete a user |
+| `GET` | `/users/subscriptions/:id` | View subscription and overdue details |
 
-### `GET /`
-
-Returns a welcome message. For example:
+Send JSON with `Content-Type: application/json` for `POST` and `PUT` requests. A book creation request takes these fields:
 
 ```json
 {
-  "message": "Welcome to the Library Management System"
+  "id": "book-101",
+  "name": "The Hobbit",
+  "author": "J. R. R. Tolkien",
+  "genre": "Fantasy",
+  "price": "12.99",
+  "publisher": "Allen & Unwin",
+  "booksCount": "5"
 }
 ```
 
-Try it at `http://localhost:8081/`.
+For `PUT` requests, wrap the fields to update in a `data` object:
 
-## Planned API
+```json
+{
+  "data": {
+    "booksCount": "8"
+  }
+}
+```
 
-These routes are proposed for future implementation. They are not currently
-handled by the server.
+## Data storage
 
-| Method | Route | Planned behavior |
-| --- | --- | --- |
-| `GET` | `/users` | List users |
-| `POST` | `/users` | Register a user |
-| `GET` | `/users/:id` | Get a user by ID |
-| `PUT` | `/users/:id` | Update a user |
-| `DELETE` | `/users/:id` | Delete a user, subject to outstanding loans or fines |
-| `GET` | `/users/:id/subscription-details` | Get a user's subscription status, expiry, and fines |
-| `GET` | `/books` | List books |
-| `POST` | `/books` | Add a book |
-| `GET` | `/books/:id` | Get a book by ID |
-| `PUT` | `/books/:id` | Update a book |
-| `DELETE` | `/books/:id` | Delete a book |
-| `GET` | `/books/issued` | List issued books |
-| `GET` | `/books/issued/with-fines` | List issued books with calculated fines |
-
-## Subscription policy (planned)
-
-| Subscription | Duration |
-| --- | --- |
-| Basic | 3 months |
-| Standard | 6 months |
-| Premium | 12 months |
-
-The initial requirements propose a **$100 late-renewal fee** and a **$100
-overdue-book fine**. If both apply, the total is **$200**. Fee calculation and
-due-date rules have not yet been implemented.
-
-## Sample data
-
-The `data/` directory contains sample records in `users.json` and `books.json`.
-The current server does not yet load or modify these files.
-
-## Available npm scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the server with Nodemon |
-| `npm start` | Start the server with Node.js |
+The JSON files provide the initial data when the server starts. API changes are held in memory only; they are **not written back to the files** and are lost when the server restarts.
