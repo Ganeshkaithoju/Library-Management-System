@@ -1,4 +1,9 @@
 const express = require('express');
+const {users} = require("./data/users")
+
+// importing the routes from the routes folder
+const usersRouter = require("./routes/users")
+const booksRouter = require("./routes/books")
 
 // configuring the express app
 const app = express();
@@ -12,9 +17,15 @@ app.use(express.json());
 // creating the get request
 app.get('/',(req,res)=>{
     res.status(200).json({
-        message:"Welcome to the Library Management System"
+        message:"Home Page, Welcome to the Library Management System"
     })
 })
+
+app.use("/users",usersRouter)
+app.use("/books",booksRouter)
+
+
+
 
 // app.all('/*',(req,res)=>{
 //     res.status(404).json({

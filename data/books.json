@@ -6,7 +6,9 @@
       "author": "J.R.R. Tolkien",
       "genre": "Fantasy",
       "price": "12.99",
-      "publisher": "Houghton Mifflin"
+      "publisher": "Houghton Mifflin",
+      "booksCount": "5"
+
     },
     {
       "id": "2",
@@ -14,7 +16,8 @@
       "author": "Alan Moore",
       "genre": "Fantasy",
       "price": "12.99",
-      "publisher": "Houghton Mifflin"
+      "publisher": "Houghton Mifflin",
+      "booksCount": "5"
     },
     {
       "id": "3",
@@ -22,7 +25,8 @@
       "author": "J.R.R. Tolkien",
       "genre": "Fantasy",
       "price": "12.99",
-      "publisher": "Houghton Mifflin"
+      "publisher": "Houghton Mifflin",
+      "booksCount": "5"
     },
     {
       "id": "4",
@@ -30,7 +34,8 @@
       "author": "C.S. Lewis",
       "genre": "Fantasy",
       "price": "12.99",
-      "publisher": "Houghton Mifflin"
+      "publisher": "Houghton Mifflin",
+      "booksCount": "5"
     },
     {
       "id": "5",
@@ -38,7 +43,8 @@
       "author": "C.S. Lewis",
       "genre": "Fantasy",
       "price": "12.99",
-      "publisher": "Houghton Mifflin"
+      "publisher": "Houghton Mifflin",
+      "booksCount": "5"
     },
     {
       "id": "6",
@@ -46,7 +52,17 @@
       "author": "C.S. Lewis",
       "genre": "Fantasy",
       "price": "12.99",
-      "publisher": "Houghton Mifflin"
+      "publisher": "Houghton Mifflin",
+      "booksCount": "5"
+    },
+    {
+      "id": "10",
+      "name": "The Chronicles of Narnia",
+      "author": "C.S. Lewis",
+      "genre": "Fantasy",
+      "price": "12.99",
+      "publisher": "Houghton Mifflin",
+      "booksCount": "5"
     }
   ]
 }
